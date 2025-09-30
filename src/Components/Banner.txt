@@ -1,0 +1,117 @@
+import React from 'react';
+import { Button } from 'antd';
+
+function BannerPage() {
+  return (
+    <div className="min-h-screen overflow-hidden text-white bg-gray-900">
+      <style>
+        {`
+          /* Animation for slow spinning and 3D rotation */
+          @keyframes spin-slow {
+            from {
+              transform: rotateY(0deg);
+            }
+            to {
+              transform: rotateY(360deg);
+            }
+          }
+
+          .animated-image {
+            width: 300px;
+            height: 300px;
+            animation: spin-slow 20s linear infinite;
+            transform-style: preserve-3d; /* 3D effect */
+            will-change: transform;
+            transition: transform 0.3s ease-in-out;
+          }
+
+          /* 3D hover effect */
+          .animated-image:hover {
+            transform: rotateY(180deg) scale(1.1);
+          }
+
+          /* Fade-in animation */
+          @keyframes fade-in {
+            from {
+              opacity: 0;
+              transform: translateY(20px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+
+          .animate-fade-in {
+            animation: fade-in 1s ease-out forwards;
+          }
+
+          /* Making the component responsive */
+          @media (min-width: 1024px) {
+            .animated-image {
+              width: 400px;
+              height: 400px;
+            }
+          }
+        `}
+      </style>
+      <div className="container relative flex flex-col items-center justify-between px-4 py-12 mx-auto lg:flex-row">
+        {/* Left Section - Image with Animation */}
+        <div className="flex items-center justify-center w-full mb-12 lg:w-1/2 lg:mb-0">
+          <div className="image-container">
+            <img
+              src="https://bigtech-next.netlify.app/img/images/about_img01.png"
+              alt="Bitcoin Logo"
+              className="animated-image" // Applying animation and 3D effect
+            />
+          </div>
+        </div>
+
+        {/* Right Section - About Us Content */}
+        <div className="w-full lg:w-1/2">
+          <div className="animate-fade-in">
+            <h2 className="mb-4 text-sm font-semibold text-cyan-400">ABOUT US</h2>
+            <h1 className="mb-6 text-4xl font-bold md:text-6xl">
+              <span className="bg-gradient-to-r from-[#7720E2] to-[#BD56B1] text-transparent bg-clip-text">
+                Empowering Decentralized Finance
+              </span>
+            </h1>
+            <p className="mb-8 text-gray-300">
+              At FinCrypt, we believe that the future of finance lies in decentralization. 
+              As a pioneering force in the crypto finance space, we are committed to creating an innovative 
+              platform that empowers users by providing them with the tools they need to take control of their 
+              financial destiny.
+            </p>
+            <p className="mb-8 text-gray-300">
+              Our journey began with a vision to transform how individuals interact with their digital assets—making 
+              it simpler, safer, and more rewarding. With a team of blockchain enthusiasts and financial experts, we have 
+              meticulously designed a platform that encompasses a diverse range of functionalities, including staking, 
+              borrowing, lending, and unique investment opportunities.
+            </p>
+            <p className="mb-8 text-gray-300">
+              Our core philosophy is rooted in transparency and user empowerment, ensuring that every feature we introduce 
+              adds real value to our community. We harness the power of cutting-edge technology to eliminate barriers and 
+              enable everyone, regardless of their financial background, to participate in the world of decentralized finance.
+            </p>
+            <p className="mb-8 text-gray-300">
+              Join us as we reshape the financial landscape and pave the way for a new era where individuals hold the keys 
+              to their wealth.
+            </p>
+            <Button
+              type="primary"
+              style={{
+                background: 'linear-gradient(90deg, #7720E2, #BD56B1)',
+                border: 'none',
+              }}
+              className="px-8 py-5 text-lg font-semibold text-white rounded-full"
+            >
+              LEARN MORE
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default BannerPage;

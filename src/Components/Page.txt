@@ -1,0 +1,54 @@
+import React from 'react';
+import { Button } from 'antd';
+
+function HeroSection() {
+  return (
+    <div className="min-h-screen overflow-hidden text-white bg-gray-900">
+      <div className="container relative flex flex-col items-center justify-between px-4 py-16 mx-auto lg:flex-row">
+        {/* Left Section - Image */}
+        <div className="w-full mb-12 lg:w-1/2 lg:mb-0 flex justify-center items-center">
+          <img
+            src="/assets/bitcoin-logo.png" // Update the path to the actual location of the image
+            alt="Bitcoin Logo"
+            className="w-48 h-48 animate-spin-slow" // Applying animation to make it rotate slowly
+          />
+        </div>
+
+        {/* Right Section - Text and Button */}
+        <div className="w-full lg:w-1/2">
+          <div className="animate-fade-in">
+            <h2 className="mb-4 text-sm font-semibold text-cyan-400">WHO WE ARE</h2>
+            <h1 className="mb-6 text-4xl font-bold md:text-6xl">
+              <span className="bg-gradient-to-r from-[#7720E2] to-[#BD56B1] text-transparent bg-clip-text">
+                The World's 1st ICO
+              </span>
+              <br />
+              Platform That Offers
+              <br />
+              <span className="text-cyan-400">Rewards</span>
+            </h1>
+            <p className="mb-8 text-gray-300">
+              The World's 1st ICO Platform That Offers Rewards and
+              <br />
+              The platform helps investors to make it easy to purchase
+              <br />
+              and sell their tokens.
+            </p>
+            <Button
+              type="primary"
+              style={{
+                background: 'linear-gradient(90deg, #7720E2, #BD56B1)',
+                border: 'none',
+              }}
+              className="px-8 py-3 text-lg font-semibold text-white rounded-full"
+            >
+              PURCHASE TOKENS
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default HeroSection;
